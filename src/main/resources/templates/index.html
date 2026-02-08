@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1> All Tasks </h1>
+<ul>
+    <li th:each="t:${tasks}">
+        <a th:href="@{/tasks/{id} (id=${t.id})}">
+        Task -> <span th:text="${t.title}"> </span>
+        </a>
+    </li>
+</ul>
+</body>
+</html>

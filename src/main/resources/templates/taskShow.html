@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<a th:href="@{/}">← Back</a>
+
+<h1 th:text="${task.title}"></h1>
+<a th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit Task</a>
+
+<form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post" style="display:inline;">
+    <button type="submit">Delete Task</button>
+</form>
+<p>
+    <b>Description:</b>
+    <span th:text="${task.description}"></span>
+</p>
+
+<p>
+    <b>Created:</b>
+    <span th:text="${task.dateCreated}"></span>
+</p>
+
+<p th:if="${task.dueDate != null}">
+    <b>Due Date:</b>
+    <span th:text="${task.dueDate}"></span>
+</p>
+<hr>
+
+<h2>Subtasks</h2>
+<ul>
+    <li th:each="s : ${task.subTasks}">
+        <span th:text="${s.title}"></span>
+        <span th:text="${s.complete} ? '(Done)' : '(Pending)'"></span>
+        <form th:action="@{/subtasks/{id}/toggle(id=${s.id})}" method="post" style="display:inline;">
+            <button type="submit">Toggle</button>
+        </form>
+
+
+        <form th:action="@{/subtasks/{id}/delete(id=${s.id})}" method="post" style="display:inline;">
+            <button type="submit">Delete</button>
+        </form>
+    </li>
+</ul>
+<h3>Add Subtask</h3>
+<form th:action="@{/tasks/{id}/subtasks(id=${task.id})}" th:object="${newSubTask}" method="post">
+    <input type="text" th:field="*{title}" placeholder="Subtask title"/>
+    <button type="submit">Add</button>
+</form>
+
+</body>
+</html>
